@@ -1,36 +1,36 @@
 {
     "label" : "lock",
-    "action" : "swaylock",
+    "action" : "~/.config/mango/scripts/power-action.sh lock",
     "text" : "Lock",
     "keybind" : "l"
 }
 {
     "label" : "hibernate",
-    "action" : "systemctl hibernate",
+    "action" : "~/.config/mango/scripts/power-action.sh hibernate",
     "text" : "Hibernate",
     "keybind" : "h"
 }
 {
     "label" : "logout",
-    "action" : "mmsg dispatch quit",
+    "action" : "~/.config/mango/scripts/power-action.sh logout",
     "text" : "Logout",
     "keybind" : "e"
 }
 {
     "label" : "shutdown",
-    "action" : "systemctl poweroff",
+    "action" : "~/.config/mango/scripts/power-action.sh shutdown",
     "text" : "Shutdown",
     "keybind" : "s"
 }
 {
     "label" : "suspend",
-    "action" : "systemctl suspend",
+    "action" : "~/.config/mango/scripts/power-action.sh suspend",
     "text" : "Suspend",
     "keybind" : "u"
 }
 {
     "label" : "reboot",
-    "action" : "systemctl reboot",
+    "action" : "~/.config/mango/scripts/power-action.sh reboot",
     "text" : "Reboot",
     "keybind" : "r"
 }
