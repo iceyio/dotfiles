@@ -1,0 +1,18 @@
+[general]
+directory = "~/wallpapers"
+backend = "awww"
+
+[backend.awww]
+args = ["--transition-type", "wave", "--transition-angle", "30", "--transition-wave", "60,30", "--transition-duration", "1.0", "--transition-fps", "60"]
+
+[window]
+position = "center"
+background = "none"
+
+[grid]
+columns = 4
+carousel = true
+
+[thumbnail]
+width = 280
+height = 480

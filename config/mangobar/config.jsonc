@@ -4,7 +4,15 @@
   "buffer-scale": 1,
   "modules-left": ["workspaces", "window"],
   "modules-center": [],
-  "modules-right": ["battery", "pulseaudio", "custom/wifi", "tray", "clock#date", "clock#time", "custom/power"],
+  "modules-right": [
+    "battery",
+    "pulseaudio",
+    "custom/wifi",
+    "tray",
+    "clock#date",
+    "clock#time",
+    // "custom/power",
+  ],
   "workspaces": {
     "hide-empty": true,
     "tag-names": ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"],
@@ -44,8 +52,8 @@
     "on-click": "~/.config/mango/scripts/wifi-dropdown.py",
     "on-click-right": "nm-connection-editor",
   },
-  "custom/power": {
-    "format": "⏻",
-    "on-click": "~/.config/mango/scripts/power-menu.sh",
-  },
+  // "custom/power": {
+  //   "format": "⏻",
+  //   "on-click": "~/.config/mango/scripts/power-menu.sh",
+  // },
 }
