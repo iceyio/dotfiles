@@ -2,13 +2,17 @@
 set -euo pipefail
 
 CONFIG="$HOME/.config/mango/config.conf"
+# mmsg cannot report options, so remember the toggle until logout.
+STATE="${XDG_RUNTIME_DIR:-/tmp}/mango-animations"
 
 if ! command -v mmsg >/dev/null 2>&1; then
   echo "error: mmsg not found (is mango running / installed?)" >&2
   exit 1
 fi
 
-if grep -qE '^\s*animations\s*=\s*1' "$CONFIG"; then
+if [ -f "$STATE" ]; then
+  current=$(<"$STATE")
+elif grep -qE '^\s*animations\s*=\s*1' "$CONFIG"; then
   current=1
 else
   current=0
@@ -27,8 +31,7 @@ esac
 mmsg dispatch setoption,animations,"$new"
 mmsg dispatch setoption,layer_animations,"$new"
 
-sed -i -E "s/^\s*animations\s*=.*/animations=$new/" "$CONFIG"
-sed -i -E "s/^\s*layer_animations\s*=.*/layer_animations=$new/" "$CONFIG"
+echo "$new" >"$STATE"
 
 if [ "$new" = "1" ]; then
   notify-send -a mango -r 91190 -i preferences-desktop-theme "Animations" "Enabled"

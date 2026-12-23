@@ -266,7 +266,7 @@ def run_cmd(args: list[str], timeout: float = 15.0) -> tuple[int, str, str]:
             text=True,
             timeout=timeout,
         )
-        return res.returncode, res.stdout.strip(), res.stderr.strip()
+        return res.returncode, res.stdout.strip("\n"), res.stderr.strip()
     except subprocess.TimeoutExpired:
         return 124, "", "Command timed out"
     except OSError as exc:
@@ -396,6 +396,35 @@ def find_saved_connection(target_ssid: str) -> str | None:
         if (rc2 == 0 and ssid_out == target_ssid) or conn_name == target_ssid:
             return conn_name
     return None
+
+
+def reconnect_with_password(conn: str, password: str) -> tuple[int, str]:
+    """Try a new password on a saved connection; restore the old one on failure."""
+    show = ["nmcli", "-s", "-e", "no", "-g"]
+    rc, key_mgmt, err = run_cmd(
+        [*show, "802-11-wireless-security.key-mgmt", "connection", "show", "id", conn],
+        timeout=4.0,
+    )
+    if rc != 0:
+        return rc, err
+    prop = {
+        "wpa-eap": "802-1x.password",
+        "none": "802-11-wireless-security.wep-key0",
+    }.get(key_mgmt, "802-11-wireless-security.psk")
+    rc, old, err = run_cmd([*show, prop, "connection", "show", "id", conn], timeout=4.0)
+    if rc != 0:
+        return rc, err
+
+    modify = ["nmcli", "connection", "modify", "id", conn, prop]
+    rc, _, err = run_cmd([*modify, password], timeout=5.0)
+    if rc != 0:
+        return rc, err
+    rc, _, err = run_cmd(["nmcli", "connection", "up", "id", conn], timeout=25.0)
+    if rc != 0:
+        restore_rc, _, restore_err = run_cmd([*modify, old], timeout=5.0)
+        if restore_rc != 0:
+            err = f"{err}\nCould not restore the old password: {restore_err}"
+    return rc, err
 
 
 def get_cursor_margin_left(width: int) -> int | None:
@@ -682,8 +711,6 @@ class WifiDropdown:
                 self.set_status("")
             elif chain_rescan:
                 self.set_status("Scanning…")
-            else:
-                self.set_status("")
 
         if not networks:
             msg = "Scanning for networks…" if chain_rescan else "No Wi-Fi networks found."
@@ -927,11 +954,12 @@ class WifiDropdown:
 
         def worker() -> None:
             if stale_conn:
-                run_cmd(["nmcli", "connection", "delete", "id", stale_conn], timeout=5.0)
-            rc, _, err = run_cmd(
-                ["nmcli", "device", "wifi", "connect", ssid, "password", password],
-                timeout=25.0,
-            )
+                rc, err = reconnect_with_password(stale_conn, password)
+            else:
+                rc, _, err = run_cmd(
+                    ["nmcli", "device", "wifi", "connect", ssid, "password", password],
+                    timeout=25.0,
+                )
             refresh_bar()
             GLib.idle_add(self._on_pw_result, ssid, rc, err)
 
