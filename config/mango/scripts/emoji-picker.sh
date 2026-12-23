@@ -1,5 +1,6 @@
 #!/bin/bash
 # Emoji picker: fuzzel menu, types the emoji into the focused window and copies it.
+set -o pipefail
 list="${XDG_CACHE_HOME:-$HOME/.cache}/emoji-list.txt"
 
 if [ ! -s "$list" ]; then

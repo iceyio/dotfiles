@@ -16,24 +16,12 @@ run_power() {
 
 case "${1:-}" in
 lock)
-  cmd=()
-  if command -v hyprlock >/dev/null 2>&1; then
-    cmd=(hyprlock)
-  elif command -v swaylock >/dev/null 2>&1; then
-    if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/swaylock/config" ]; then
-      cmd=(swaylock)
-    else
-      cmd=(swaylock -c 000000)
-    fi
-  elif command -v waylock >/dev/null 2>&1; then
-    cmd=(waylock)
-  elif command -v gtklock >/dev/null 2>&1; then
-    cmd=(gtklock)
-  else
+  if ! command -v hyprlock >/dev/null 2>&1; then
     notify_err "Lock unavailable" "No screen locker installed. Run: sudo pacman -S hyprlock"
     exit 1
   fi
-  setsid -f sh -c 'sleep 0.15; exec "$@"' _ "${cmd[@]}" >/dev/null 2>&1
+  pgrep -x hyprlock >/dev/null && exit 0
+  setsid -f sh -c 'sleep 0.15; exec hyprlock' >/dev/null 2>&1
   ;;
 hibernate)
   if ! err=$(systemctl hibernate 2>&1); then
