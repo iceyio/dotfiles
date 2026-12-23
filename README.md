@@ -10,7 +10,7 @@ sudo pacman -S --needed mangowm foot fuzzel mako awww hyprlock swayidle hyprpick
   wireplumber pamixer pavucontrol networkmanager nm-connection-editor wlr-randr \
   dolphin neovim polkit-gnome gnome-keyring xdg-desktop-portal-gtk xdg-desktop-portal-wlr \
   qt6ct gtk-layer-shell python-gobject python-cairo system76-scheduler \
-  papirus-icon-theme ttf-cascadia-code-nerd
+  papirus-icon-theme ttf-cascadia-code-nerd noto-fonts
 ```
 
 AUR:
