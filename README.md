@@ -19,9 +19,6 @@ AUR:
 yay -S --needed mangobar-git matuwall-bin wlogout zen-browser-bin bibata-cursor-theme ttf-geist
 ```
 
-Not packaged here:
-
-- [system76-scheduler-mango](https://github.com/iceyio/system76-scheduler-mango), expected in `~/.cargo/bin`
 - the `Adwaita-AMOLED` GTK theme, expected in `~/.themes`
 - wallpapers, expected in `~/wallpapers`
 
@@ -31,5 +28,3 @@ Not packaged here:
 ./install.sh -n   # preview
 ./install.sh
 ```
-
-If your username is not `isaiah`, change `color_scheme_path` in `config/qt6ct/qt6ct.conf`.
