@@ -128,6 +128,7 @@ static const Key keys[] = {
 
 	{ MODKEY, XKB_KEY_v, spawn, SCRIPT("clipboard-notify.sh") },
 	{ MODKEY, XKB_KEY_period, spawn, SCRIPT("emoji-picker.sh") },
+	{ MODKEY, XKB_KEY_i, spawn, SHCMD("exec networkmanager_dmenu") },
 	{ MODKEY, XKB_KEY_l, spawn, SCRIPT("power-menu.sh") },
 	{ MODKEY, XKB_KEY_r, spawn, SCRIPT("rotate-monitor.sh") },
 	{ 0, XKB_KEY_F11, spawn, SCRIPT("volume-notify.sh down") },

@@ -1,7 +1,7 @@
 # not named dwl so yay doesn't swap it for the aur one
 pkgname=dwl-local
 pkgver=0.9
-pkgrel=4
+pkgrel=5
 pkgdesc="dwl with the config.h from these dotfiles"
 arch=('x86_64')
 url="https://codeberg.org/dwl/dwl"

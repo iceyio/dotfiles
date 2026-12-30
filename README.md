@@ -7,7 +7,7 @@ Official repos:
 ```sh
 sudo pacman -S --needed foot fuzzel mako awww hyprlock swayidle hyprpicker \
   grim slurp satty wl-clipboard cliphist wtype curl libnotify brightnessctl \
-  wireplumber pamixer pavucontrol networkmanager wlr-randr \
+  wireplumber pamixer pavucontrol networkmanager networkmanager-dmenu wlr-randr \
   dolphin neovim zathura zathura-pdf-mupdf polkit-gnome gnome-keyring xdg-desktop-portal-gtk xdg-desktop-portal-wlr \
   qt6ct system76-scheduler \
   papirus-icon-theme ttf-nerd-fonts-symbols-mono ttf-sarasa-gothic noto-fonts
@@ -66,6 +66,7 @@ Also needed:
 | `Super + Alt + Left` / `Right`           | Move window to left / right monitor                     |
 | `Super + V`                              | Clipboard history (`cliphist` + `fuzzel`)               |
 | `Super + .`                              | Emoji picker (`fuzzel` + `wtype`)                       |
+| `Super + I`                              | Network menu (`networkmanager-dmenu` + `fuzzel`)        |
 | `Super + L`                              | Power menu (`wlogout`)                                  |
 | `Super + R`                              | Rotate monitor 90° (`wlr-randr`)                        |
 | `Super + P`                              | Region screenshot (`slurp` + `grim` + `satty`)          |
