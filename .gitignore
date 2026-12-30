@@ -9,6 +9,7 @@ __pycache__/
 config/gtk-3.0/bookmarks
 packages/*/*
 !packages/*/PKGBUILD
+!packages/*/LICENSE
 !packages/dwl/config.h
 !packages/dwl/dwl-session
 !packages/dwl/dwl.desktop
