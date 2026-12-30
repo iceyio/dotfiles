@@ -39,18 +39,41 @@ Also needed:
 ./install.sh -c   # check the links
 ```
 
-`config/` is linked into `~/.config` and `home/` into `~`.
+## Keybinds
 
-## Session
-
-There is no display manager. `~/.config/zsh/.zprofile` runs `dwl-session` when logging in on tty1.
-
-`/etc/pam.d/login` needs these lines so the login password also unlocks gnome-keyring:
-
-```
--auth       optional     pam_gnome_keyring.so
--session    optional     pam_gnome_keyring.so auto_start
-```
-
-Keybinds, window rules and colours are in `packages/dwl/config.h`. After editing it, run `makepkg -sif` in
-`packages/dwl` and log in again. The bar, autostart and helper scripts are in `config/dwl/`.
+| Key                                      | Action                                                  |
+| ---------------------------------------- | ------------------------------------------------------- |
+| `Super + Space` / `Super + A`            | App launcher (`fuzzel`)                                 |
+| `Super + T`                              | Terminal (`foot`)                                       |
+| `Super + E`                              | File manager (`dolphin`)                                |
+| `Super + C`                              | Neovim (`foot -e nvim`)                                 |
+| `Super + F`                              | Browser (`zen-browser`)                                 |
+| `Super + Shift + W`                      | Wallpaper picker (`matuwall`)                           |
+| `Super + Q` / `Alt + F4`                 | Close focused window                                    |
+| `Super + Return`                         | Toggle fullscreen                                       |
+| `Super + W`                              | Toggle floating                                         |
+| `Super + N`                              | Toggle layout (tile / monocle)                          |
+| `Super + Tab`                            | Switch to previous tag                                  |
+| `Super + Left` / `Up` / `Scroll Up`      | Focus previous window in stack                          |
+| `Super + Right` / `Down` / `Scroll Down` | Focus next window in stack                              |
+| `Super + Shift + Return`                 | Promote window to master (`zoom`)                       |
+| `Ctrl + Alt + Left` / `Right`            | Shrink / grow master area                               |
+| `Super + Left Click` / `Right Click`     | Move / resize window                                    |
+| `Super + 1–9`                            | View tag 1–9                                            |
+| `Super + Shift + 1–9`                    | Move window to tag 1–9 and follow                       |
+| `Super + Alt + 1–9`                      | Send window to tag 1–9 without switching                |
+| `Alt + Shift + Left` / `Right`           | Focus left / right monitor                              |
+| `Super + Alt + Left` / `Right`           | Move window to left / right monitor                     |
+| `Super + V`                              | Clipboard history (`cliphist` + `fuzzel`)               |
+| `Super + .`                              | Emoji picker (`fuzzel` + `wtype`)                       |
+| `Super + L`                              | Power menu (`wlogout`)                                  |
+| `Super + R`                              | Rotate monitor 90° (`wlr-randr`)                        |
+| `Super + P`                              | Region screenshot (`slurp` + `grim` + `satty`)          |
+| `Super + Alt + P`                        | Fullscreen screenshot with cursor (`grim -c` + `satty`) |
+| `Print`                                  | Fullscreen screenshot (`grim` + `satty`)                |
+| `Super + Shift + P`                      | Color picker (`hyprpicker`)                             |
+| `F11` / `F12` / Volume keys              | Volume down / up                                        |
+| `XF86AudioMute` / `XF86AudioMicMute`     | Toggle audio / mic mute                                 |
+| `XF86MonBrightnessUp` / `Down`           | Brightness up / down                                    |
+| `Ctrl + Alt + BackSpace`                 | Quit dwl                                                |
+| `Ctrl + Alt + F1–F12`                    | Switch to VT 1–12                                       |
