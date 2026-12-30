@@ -7,7 +7,7 @@ gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-AMOLED'
 gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
 gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'
 gsettings set org.gnome.desktop.interface cursor-size 24
-gsettings set org.gnome.desktop.interface font-name 'Sarasa Mono J 11'
+gsettings set org.gnome.desktop.interface font-name 'Noto Sans 11'
 gsettings set org.gnome.desktop.interface monospace-font-name 'Sarasa Mono J 11'
 
 awww-daemon &
