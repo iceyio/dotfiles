@@ -1,0 +1,6 @@
+(
+    address: "/tmp/mpd_socket",
+    cache_dir: Some("/home/isaiah/.cache/yt-dlp"),
+    theme: Some("monochrome"),
+)
+

@@ -1,0 +1,22 @@
+pkgname=dwlb
+pkgver=r0.48dbe00
+_commit=48dbe00bdb98a1ae6a0e60558ce14503616aa759
+pkgrel=1
+pkgdesc="Bar for dwl"
+arch=('x86_64')
+url="https://github.com/kolunmi/dwlb"
+license=('GPL-3.0-or-later')
+depends=('fcft' 'pixman' 'wayland')
+makedepends=('git' 'wayland-protocols')
+source=("git+$url#commit=$_commit")
+sha256sums=('SKIP')
+
+build() {
+	cd dwlb
+	make
+}
+
+package() {
+	cd dwlb
+	make PREFIX="$pkgdir/usr" install
+}

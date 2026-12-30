@@ -1,36 +1,36 @@
 {
     "label" : "lock",
-    "action" : "~/.config/mango/scripts/power-action.sh lock",
+    "action" : "~/.config/dwl/scripts/power-action.sh lock",
     "text" : "Lock",
     "keybind" : "l"
 }
 {
     "label" : "hibernate",
-    "action" : "~/.config/mango/scripts/power-action.sh hibernate",
+    "action" : "~/.config/dwl/scripts/power-action.sh hibernate",
     "text" : "Hibernate",
     "keybind" : "h"
 }
 {
     "label" : "logout",
-    "action" : "~/.config/mango/scripts/power-action.sh logout",
+    "action" : "~/.config/dwl/scripts/power-action.sh logout",
     "text" : "Logout",
     "keybind" : "e"
 }
 {
     "label" : "shutdown",
-    "action" : "~/.config/mango/scripts/power-action.sh shutdown",
+    "action" : "~/.config/dwl/scripts/power-action.sh shutdown",
     "text" : "Shutdown",
     "keybind" : "s"
 }
 {
     "label" : "suspend",
-    "action" : "~/.config/mango/scripts/power-action.sh suspend",
+    "action" : "~/.config/dwl/scripts/power-action.sh suspend",
     "text" : "Suspend",
     "keybind" : "u"
 }
 {
     "label" : "reboot",
-    "action" : "~/.config/mango/scripts/power-action.sh reboot",
+    "action" : "~/.config/dwl/scripts/power-action.sh reboot",
     "text" : "Reboot",
     "keybind" : "r"
 }

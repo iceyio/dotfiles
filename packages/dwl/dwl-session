@@ -1,0 +1,6 @@
+#!/bin/sh
+export XDG_CURRENT_DESKTOP=dwl:wlroots
+export XDG_SESSION_TYPE=wayland
+export WLR_DRM_NO_ATOMIC=1
+export QT_QPA_PLATFORMTHEME=qt6ct
+exec dwl -s "$HOME/.config/dwl/autostart.sh"

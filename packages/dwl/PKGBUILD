@@ -1,0 +1,37 @@
+# not named dwl so yay doesn't swap it for the aur one
+pkgname=dwl-local
+pkgver=0.9
+pkgrel=3
+pkgdesc="dwl with the config.h from these dotfiles"
+arch=('x86_64')
+url="https://codeberg.org/dwl/dwl"
+license=('GPL-3.0-or-later')
+depends=('wlroots0.20' 'libinput' 'libxkbcommon' 'wayland' 'libxcb' 'xcb-util-wm' 'xorg-xwayland')
+makedepends=('wayland-protocols')
+provides=("dwl=$pkgver")
+conflicts=('dwl')
+source=("$url/releases/download/v$pkgver/dwl-v$pkgver.tar.gz"
+        config.h
+        dwl-session
+        dwl.desktop)
+sha256sums=('51ed5da49942ca3272b6f2c4f1d7641b0b947a6eb1c264dce8a65b4d245596af'
+            'SKIP'
+            'SKIP'
+            'SKIP')
+
+prepare() {
+	cd "dwl-v$pkgver"
+	cp ../config.h ../dwl.desktop .
+	sed -i '/-DXWAYLAND\|xcb/s/^#//' config.mk
+}
+
+build() {
+	cd "dwl-v$pkgver"
+	make VERSION="$pkgver"
+}
+
+package() {
+	cd "dwl-v$pkgver"
+	make VERSION="$pkgver" PREFIX="$pkgdir/usr" install
+	install -Dm755 ../dwl-session "$pkgdir/usr/bin/dwl-session"
+}

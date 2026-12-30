@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=dwl
+Comment=dwm for Wayland
+Exec=dwl-session
+DesktopNames=dwl;wlroots
+Type=Application
