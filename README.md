@@ -40,7 +40,7 @@ Also needed:
 ./install.sh -c   # check the links
 ```
 
-`config/` is linked into `~/.config` and `home/` into `~`. `archive/` holds old configs and is not linked.
+`config/` is linked into `~/.config` and `home/` into `~`.
 
 ## Session
 
