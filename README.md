@@ -9,7 +9,7 @@ Official repos:
 sudo pacman -S --needed foot fuzzel mako awww hyprlock swayidle hyprpicker \
   grim slurp satty wl-clipboard cliphist wtype curl libnotify brightnessctl \
   wireplumber pamixer pavucontrol networkmanager wlr-randr \
-  dolphin neovim polkit-gnome gnome-keyring xdg-desktop-portal-gtk xdg-desktop-portal-wlr \
+  dolphin neovim zathura zathura-pdf-mupdf polkit-gnome gnome-keyring xdg-desktop-portal-gtk xdg-desktop-portal-wlr \
   qt6ct system76-scheduler \
   papirus-icon-theme ttf-nerd-fonts-symbols-mono ttf-sarasa-gothic noto-fonts
 ```

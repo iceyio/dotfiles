@@ -1,0 +1,14 @@
+set selection-clipboard clipboard
+set guioptions ""
+set font "Sarasa Mono J 11"
+set statusbar-h-padding 8
+set statusbar-v-padding 4
+set page-h-padding 4
+set page-v-padding 4
+set default-bg "#000000"
+set default-fg "#ffffff"
+set recolor true
+set recolor-lightcolor "#000000"
+set recolor-darkcolor "#e0e0e0"
+set recolor-keephue true
+set recolor-reverse-video true
