@@ -71,9 +71,26 @@ static const enum libinput_config_tap_button_map button_map = LIBINPUT_CONFIG_TA
 #define CTRL WLR_MODIFIER_CTRL
 #define SHIFT WLR_MODIFIER_SHIFT
 
+/* move window to tag and follow it */
+static void
+tagview(const Arg *arg)
+{
+	Client *sel = focustop(selmon);
+	if (!sel || (arg->ui & TAGMASK) == 0)
+		return;
+
+	sel->tags = arg->ui & TAGMASK;
+	wl_list_remove(&sel->flink);
+	wl_list_insert(&fstack, &sel->flink);
+	if ((arg->ui & TAGMASK) == selmon->tagset[selmon->seltags])
+		printstatus();
+	else
+		view(arg);
+}
+
 #define TAGKEYS(KEY,TAG) \
 	{ MODKEY, KEY, view, {.ui = 1 << TAG} }, \
-	{ MODKEY|SHIFT, KEY, tag, {.ui = 1 << TAG} }, \
+	{ MODKEY|SHIFT, KEY, tagview, {.ui = 1 << TAG} }, \
 	{ MODKEY|ALT, KEY, tag, {.ui = 1 << TAG} }
 
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
