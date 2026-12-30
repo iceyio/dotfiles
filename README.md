@@ -1,5 +1,4 @@
-<img src="assets/ss.png" alt="screenshot"/>
-<img src="assets/terminal.png" alt="terminal screenshot"/>
+<img src="assets/desktop.png" alt="desktop screenshot"/>
 
 ## Packages
 
