@@ -39,6 +39,7 @@ static const Layout layouts[] = {
 };
 
 static const MonitorRule monrules[] = {
+	{ "HDMI-A-1", 0.55f, 1, 2, &layouts[0], WL_OUTPUT_TRANSFORM_NORMAL, -1, -1 },
 	{ NULL, 0.55f, 1, 1, &layouts[0], WL_OUTPUT_TRANSFORM_NORMAL, -1, -1 },
 };
 
