@@ -1,0 +1,4 @@
+# slurp, the default, can't pick windows
+[screencast]
+chooser_type=dmenu
+chooser_cmd=fuzzel -d -l 10 -w 80 -p 'Share: '
